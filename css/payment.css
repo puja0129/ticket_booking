@@ -1,0 +1,636 @@
+/* Scoped styles for GSRTC Booking, Simulated Payment, E-Ticket, and Booking History */
+
+.gsrtc-flow {
+    width: 100%;
+    clear: both;
+    background: #f4f7fb;
+    padding: 36px 0 60px;
+    text-transform: none;
+    color: #1e293b;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+.gsrtc-flow *,
+.gsrtc-flow *::before,
+.gsrtc-flow *::after {
+    text-transform: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.gsrtc-flow h1,
+.gsrtc-flow h2,
+.gsrtc-flow h3,
+.gsrtc-flow h4,
+.gsrtc-flow h5,
+.gsrtc-flow h6 {
+    padding-bottom: 0;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.gsrtc-flow p {
+    margin: 0 0 10px;
+    font-weight: 400;
+}
+
+.gsrtc-flow a {
+    color: #004785;
+}
+
+.gsrtc-hero-bar {
+    background: linear-gradient(135deg, #002f6c 0%, #004785 60%, #0a66b2 100%);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(0, 47, 108, 0.14);
+}
+
+.gsrtc-hero-bar h2 {
+    color: #ffffff;
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+.gsrtc-hero-bar p {
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0;
+    font-size: 14px;
+}
+
+.demo-payment-banner {
+    background: #fff8e6;
+    border: 1px solid #f59e0b;
+    border-left: 5px solid #d97706;
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.demo-badge {
+    display: inline-block;
+    background: #d97706;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase !important;
+}
+
+.demo-payment-banner .demo-note {
+    font-size: 13.5px;
+    color: #78350f;
+    margin: 0;
+}
+
+/* Stepper */
+.booking-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 14px 20px;
+    margin-bottom: 24px;
+    border: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.booking-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.booking-step .step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.booking-step.is-active {
+    color: #002f6c;
+    font-weight: 600;
+}
+
+.booking-step.is-active .step-num {
+    background: #002f6c;
+    color: #ffffff;
+}
+
+.booking-step.is-done {
+    color: #15803d;
+}
+
+.booking-step.is-done .step-num {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+/* Cards */
+.gsrtc-card {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.gsrtc-card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #002f6c;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* Override broken global .form-control glow & nice-select inside .gsrtc-flow */
+.gsrtc-flow .form-control,
+.gsrtc-flow .gsrtc-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 15px;
+    color: #1e293b;
+    background-color: #ffffff;
+    box-shadow: none;
+    height: auto;
+    line-height: 1.45;
+    width: 100%;
+    float: none;
+}
+
+.gsrtc-flow select.form-control,
+.gsrtc-flow select.gsrtc-select {
+    height: 44px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background-image: none;
+    -webkit-appearance: menulist;
+    appearance: auto;
+    padding: 8px 12px;
+}
+
+.gsrtc-flow .form-control:focus,
+.gsrtc-flow .gsrtc-input:focus {
+    border-color: #004785;
+    box-shadow: 0 0 0 3px rgba(0, 71, 133, 0.14);
+    outline: none;
+}
+
+.gsrtc-flow label {
+    font-weight: 600;
+    font-size: 13.5px;
+    color: #334155;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.gsrtc-btn-primary {
+    background: #002f6c;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 15.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none !important;
+}
+
+.gsrtc-btn-primary:hover {
+    background: #004785;
+    color: #ffffff !important;
+}
+
+.gsrtc-btn-secondary {
+    background: #f1f5f9;
+    color: #1e293b !important;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none !important;
+}
+
+.gsrtc-btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+.gsrtc-btn-accent {
+    background: #0284c7;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none !important;
+}
+
+.gsrtc-btn-accent:hover {
+    background: #0369a1;
+}
+
+/* Bus search result cards */
+.bus-result-card {
+    background: #ffffff;
+    border: 1px solid #dbe4f0;
+    border-left: 5px solid #002f6c;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.bus-result-card:hover {
+    box-shadow: 0 8px 22px rgba(0, 47, 108, 0.10);
+}
+
+.bus-type-pill {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.fare-tag {
+    font-size: 22px;
+    font-weight: 700;
+    color: #002f6c;
+}
+
+/* Payment Method Selector */
+.payment-method-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.pm-tab-label {
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    background: #f8fafc;
+    margin: 0 !important;
+    position: relative;
+}
+
+.pm-tab-label input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.pm-tab-label .pm-icon {
+    font-size: 22px;
+    color: #004785;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.pm-tab-label .pm-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    display: block;
+}
+
+.pm-tab-label .pm-sub {
+    font-size: 11.5px;
+    color: #64748b;
+    display: block;
+}
+
+.pm-tab-label.active {
+    border-color: #002f6c;
+    background: #eff6ff;
+    box-shadow: 0 0 0 3px rgba(0, 47, 108, 0.10);
+}
+
+.pm-panel {
+    display: none;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.pm-panel.active {
+    display: block;
+}
+
+.demo-sim-box {
+    background: #f1f5f9;
+    border: 1px dashed #94a3b8;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+}
+
+.demo-sim-options {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.demo-sim-chip {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    margin: 0 !important;
+    font-weight: 500 !important;
+}
+
+.demo-quick-btn {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 6px;
+    margin-top: 6px;
+}
+
+.demo-quick-btn:hover {
+    background: #bae6fd;
+}
+
+/* Summary rows */
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    margin-top: 10px;
+    border-top: 2px solid #002f6c;
+    font-size: 18px;
+    font-weight: 700;
+    color: #002f6c;
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.status-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-failed {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-legacy {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+/* Processing Overlay */
+.payment-processing-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.payment-processing-overlay.show {
+    display: flex;
+}
+
+.processing-modal-box {
+    background: #ffffff;
+    border-radius: 14px;
+    max-width: 420px;
+    width: 100%;
+    padding: 30px 26px;
+    text-align: center;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+}
+
+.gsrtc-spinner {
+    width: 52px;
+    height: 52px;
+    border: 5px solid #e2e8f0;
+    border-top-color: #002f6c;
+    border-radius: 50%;
+    animation: gsrtcSpin 0.85s linear infinite;
+    margin: 0 auto 18px;
+}
+
+@keyframes gsrtcSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* Printable Ticket */
+.ticket-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.ticket-header {
+    background: linear-gradient(135deg, #002f6c 0%, #004785 100%);
+    color: #ffffff;
+    padding: 22px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ticket-header h3 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 21px;
+}
+
+.ticket-body {
+    padding: 26px;
+}
+
+.ticket-route-banner {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.ticket-field-label {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.ticket-field-value {
+    font-size: 15px;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.ticket-divider {
+    border-top: 2px dashed #cbd5e1;
+    margin: 20px 0;
+}
+
+.failure-icon-circle {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 14px;
+}
+
+.success-icon-circle {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #16a34a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 767px) {
+    .payment-method-tabs {
+        grid-template-columns: 1fr;
+    }
+    .gsrtc-card {
+        padding: 18px;
+    }
+    .ticket-body {
+        padding: 18px;
+    }
+}
+
+/* Clean Print Layout for Ticket */
+@media print {
+    .header_section,
+    .footer_section,
+    .copyright_section,
+    .no-print {
+        display: none !important;
+    }
+    body,
+    .gsrtc-flow {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    .ticket-card {
+        box-shadow: none !important;
+        border: 2px solid #002f6c !important;
+    }
+    .ticket-header {
+        background: #002f6c !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

@@ -1,0 +1,20 @@
+.container {
+    display: flex;
+    justify-content: space-between; /* Spaces the two containers evenly */
+    align-items: flex-start; /* Aligns the containers to the top */
+    padding: 20px; /* Adds padding around the entire container */
+    background-color: #f0f0f0; /* Background color for the whole section */
+}
+
+.about-container, .other-container {
+    border: 2px solid #008080; /* Teal border */
+    padding: 20px; /* Space inside the border */
+    background-color: #ffffff; /* White background */
+    width: 48%; /* Each container takes up 48% of the width */
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1); /* Optional: Add a shadow for depth */
+}
+
+.about-container h2, .other-container h2 {
+    text-align: center; /* Center align the headings */
+    color: #008080; /* Teal color */
+}
