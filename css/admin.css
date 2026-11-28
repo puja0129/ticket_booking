@@ -523,6 +523,11 @@ a {
     transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
+.input-group > .admin-control {
+    width: 1%;
+    flex: 1 1 auto;
+}
+
 .admin-control:focus {
     outline: none;
     border-color: var(--adm-navy);
@@ -684,18 +689,40 @@ a {
     }
 }
 
+@media (max-width: 575px) {
+    .admin-page-title {
+        font-size: 1.25rem;
+    }
+    .admin-card-header .admin-control {
+        max-width: 100% !important;
+    }
+    .admin-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Shared Toast & Custom Confirm Modal styles inside Admin UI */
 .gsrtc-toast-container {
     position: fixed;
-    top: 20px;
-    right: 20px;
+    top: 76px;
+    right: 16px;
     z-index: 10900;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    max-width: 380px;
+    max-width: 360px;
     width: calc(100vw - 32px);
     pointer-events: none;
+}
+
+@media (max-width: 575px) {
+    .gsrtc-toast-container {
+        top: 68px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+        max-width: none;
+    }
 }
 .gsrtc-toast {
     pointer-events: auto;

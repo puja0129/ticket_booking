@@ -27,43 +27,54 @@ $res = mysqli_query($cn, $q);
 <section class="gsrtc-section-compact">
     <div class="container">
         <div class="gsrtc-surface-card">
+            <div class="row align-items-center mb-3">
+                <div class="col-md-6 mb-2 mb-md-0">
+                    <h4 class="mb-0" style="color: var(--gsrtc-navy);">Booking Ledger</h4>
+                </div>
+                <div class="col-md-6">
+                    <div class="gsrtc-input-wrap">
+                        <i class="fa-solid fa-magnifying-glass gsrtc-input-icon"></i>
+                        <input type="text" id="dBookingFilter" class="gsrtc-control gsrtc-control-icon" placeholder="Filter by booking, passenger, route, or status...">
+                    </div>
+                </div>
+            </div>
             <div class="table-responsive">
-                <table class="table gsrtc-table table-hover">
+                <table class="table gsrtc-table table-hover" id="dBookingTable">
                     <thead>
                         <tr>
-                            <th>booking id</th>
-                            <th>tt id</th>
-                            <th>user id</th>
-                            <th>no of adult</th>
-                            <th>no of child</th>
-                            <th>single lady</th>
-                            <th>bookingcurrentday</th>
-                            <th>bookingdate</th>
-                            <th>totalfair</th>
-                            <th>transaction id</th>
-                            <th>payment method</th>
-                            <th>payment status</th>
+                            <th>Booking ID</th>
+                            <th>Schedule / Route</th>
+                            <th>Passenger</th>
+                            <th>Passengers (A / C / SL)</th>
+                            <th>Booked / Journey Date</th>
+                            <th>Booked On</th>
+                            <th>Total Fare</th>
+                            <th>Transaction ID</th>
+                            <th>Payment Method</th>
+                            <th>Payment Status</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php while ($res && ($row = mysqli_fetch_assoc($res))): ?>
                             <tr>
-                                <td><strong>#<?php echo htmlspecialchars((string)$row['booking_id'], ENT_QUOTES, 'UTF-8'); ?></strong></td>
+                                <td><strong>#<?php echo (int)$row['booking_id']; ?></strong></td>
                                 <td>
-                                    #<?php echo htmlspecialchars((string)$row['tt_id'], ENT_QUOTES, 'UTF-8'); ?>
+                                    <strong>#<?php echo (int)$row['tt_id']; ?></strong>
                                     <?php if (!empty($row['route_name'])): ?>
                                         <div class="small text-muted"><?php echo htmlspecialchars((string)$row['route_name'], ENT_QUOTES, 'UTF-8'); ?></div>
                                     <?php endif; ?>
                                 </td>
                                 <td>
-                                    #<?php echo htmlspecialchars((string)$row['user_id'], ENT_QUOTES, 'UTF-8'); ?>
+                                    <strong>#<?php echo (int)$row['user_id']; ?></strong>
                                     <?php if (!empty($row['user_name'])): ?>
                                         <div class="small text-muted"><?php echo htmlspecialchars((string)$row['user_name'], ENT_QUOTES, 'UTF-8'); ?></div>
                                     <?php endif; ?>
                                 </td>
-                                <td><?php echo htmlspecialchars((string)$row['adult'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                <td><?php echo htmlspecialchars((string)$row['child'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                <td><?php echo $row['single_lady'] === '1' ? 'Yes' : 'No'; ?></td>
+                                <td>
+                                    <?php echo (int)$row['adult']; ?> Adult /
+                                    <?php echo (int)$row['child']; ?> Child /
+                                    SL: <?php echo $row['single_lady'] === '1' ? 'Yes' : 'No'; ?>
+                                </td>
                                 <td><?php echo htmlspecialchars((string)$row['booking_day'], ENT_QUOTES, 'UTF-8'); ?></td>
                                 <td><?php echo htmlspecialchars((string)$row['booking_date'], ENT_QUOTES, 'UTF-8'); ?></td>
                                 <td><strong>&#8377;<?php echo htmlspecialchars((string)$row['total_fair'], ENT_QUOTES, 'UTF-8'); ?></strong></td>
@@ -85,3 +96,17 @@ $res = mysqli_query($cn, $q);
 </section>
 
 <?php include("footer.php"); ?>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var inp = document.getElementById('dBookingFilter');
+    var tbl = document.getElementById('dBookingTable');
+    if (inp && tbl) {
+        inp.addEventListener('input', function () {
+            var q = this.value.trim().toLowerCase();
+            tbl.querySelectorAll('tbody tr').forEach(function (tr) {
+                tr.style.display = tr.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+            });
+        });
+    }
+});
+</script>

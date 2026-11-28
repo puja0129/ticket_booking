@@ -7,6 +7,11 @@ ensure_session_started();
 $requested_tt_id = (int)($_POST['tt_id'] ?? $_GET['tt_id'] ?? 0);
 $requested_date = trim((string)($_POST['journey_date'] ?? $_GET['journey_date'] ?? ''));
 if (empty($_SESSION['r_username'])) {
+    require_once __DIR__ . '/auth_helpers.php';
+    $loggedRole = current_logged_role();
+    if ($loggedRole !== null && $loggedRole !== 'user') {
+        render_forbidden_page('Passenger', $loggedRole);
+    }
     if ($requested_tt_id > 0) {
         $_SESSION['intended_tt_id'] = $requested_tt_id;
     }

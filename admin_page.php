@@ -144,7 +144,7 @@ $recent_bookings = mysqli_query(
                             <th>Booking</th>
                             <th>Passenger</th>
                             <th>Route</th>
-                            <th>Journey Date</th>
+                            <th>Booking Date</th>
                             <th>Amount</th>
                             <th>Status</th>
                         </tr>

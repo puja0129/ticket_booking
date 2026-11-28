@@ -42,11 +42,13 @@ $is_dm_logged_in = !empty($_SESSION['d_username']);
                         <li><a href="user_home.php"><i class="fa-solid fa-angle-right"></i> Search Buses</a></li>
                         <li><a href="r_time_table.php"><i class="fa-solid fa-angle-right"></i> Bus Time-Table</a></li>
                         <li><a href="my_booking.php"><i class="fa-solid fa-angle-right"></i> My Bookings</a></li>
+                        <li><a href="verify_ticket.php"><i class="fa-solid fa-angle-right"></i> Verify E-Ticket</a></li>
                         <li><a href="r_photogallery.php"><i class="fa-solid fa-angle-right"></i> Photo Gallery</a></li>
                         <li><a href="r_contactus.php"><i class="fa-solid fa-angle-right"></i> Contact Us</a></li>
                     <?php else: ?>
                         <li><a href="index.php"><i class="fa-solid fa-angle-right"></i> Home &amp; Search</a></li>
                         <li><a href="v_time_table.php"><i class="fa-solid fa-angle-right"></i> Bus Time-Table</a></li>
+                        <li><a href="verify_ticket.php"><i class="fa-solid fa-angle-right"></i> Verify E-Ticket</a></li>
                         <li><a href="v_photogallery.php"><i class="fa-solid fa-angle-right"></i> Photo Gallery</a></li>
                         <li><a href="v_about.php"><i class="fa-solid fa-angle-right"></i> About GSRTC</a></li>
                         <li><a href="login.php"><i class="fa-solid fa-angle-right"></i> Login / Register</a></li>

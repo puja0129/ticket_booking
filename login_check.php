@@ -89,7 +89,7 @@ $_SESSION['auth_name'] = $account['name'];
 
 if ($account['role'] === 'admin') {
     $_SESSION['username'] = $account['email'];
-    unset($_SESSION['intended_tt_id']);
+    unset($_SESSION['intended_tt_id'], $_SESSION['intended_journey_date']);
     add_toast('Welcome back, ' . $account['name'] . '!', 'success', 'Admin Signed In');
     header("Location: admin_page.php");
     exit;
@@ -97,7 +97,7 @@ if ($account['role'] === 'admin') {
 
 if ($account['role'] === 'depomanager') {
     $_SESSION['d_username'] = $account['email'];
-    unset($_SESSION['intended_tt_id']);
+    unset($_SESSION['intended_tt_id'], $_SESSION['intended_journey_date']);
     add_toast('Welcome back, ' . $account['name'] . '!', 'success', 'Depo Manager Signed In');
     header("Location: depomanager_page.php");
     exit;

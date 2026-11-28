@@ -48,7 +48,7 @@ if ($loggedRole === 'user') {
 
 <section class="gsrtc-page-banner">
     <div class="container">
-        <h1><i class="fa-solid fa-shield-check mr-2"></i>Verify GSRTC E-Ticket</h1>
+        <h1><i class="fa-solid fa-shield-halved mr-2"></i>Verify GSRTC E-Ticket</h1>
         <p>Confirm booking authenticity against live GSRTC booking and confirmed payment records.</p>
     </div>
 </section>

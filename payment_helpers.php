@@ -4,16 +4,20 @@
  * No real payment processing or storage of sensitive card/CVV credentials.
  */
 
-function ensure_session_started(): void
-{
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
+if (!function_exists('ensure_session_started')) {
+    function ensure_session_started(): void
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
     }
 }
 
-function e($value): string
-{
-    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+if (!function_exists('e')) {
+    function e($value): string
+    {
+        return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+    }
 }
 
 function get_authenticated_user(mysqli $cn): ?array
@@ -45,28 +49,44 @@ function require_authenticated_user(mysqli $cn): array
 {
     $user = get_authenticated_user($cn);
     if (!$user) {
+        require_once __DIR__ . '/auth_helpers.php';
+        $role = current_logged_role();
+        if ($role !== null && $role !== 'user') {
+            render_forbidden_page('Passenger', $role);
+        }
         header('Location: login.php');
         exit;
     }
     return $user;
 }
 
-function get_or_create_csrf_token(string $key = 'booking_csrf_token'): string
-{
-    ensure_session_started();
-    if (empty($_SESSION[$key]) || !is_string($_SESSION[$key])) {
-        $_SESSION[$key] = bin2hex(random_bytes(16));
+if (!function_exists('get_or_create_csrf_token')) {
+    function get_or_create_csrf_token(string $key = 'booking_csrf_token'): string
+    {
+        ensure_session_started();
+        if (empty($_SESSION[$key]) || !is_string($_SESSION[$key])) {
+            $_SESSION[$key] = bin2hex(random_bytes(16));
+        }
+        return $_SESSION[$key];
     }
-    return $_SESSION[$key];
 }
 
-function verify_csrf_token(string $key, ?string $submitted): bool
-{
-    ensure_session_started();
-    if (empty($_SESSION[$key]) || !is_string($submitted) || $submitted === '') {
-        return false;
+if (!function_exists('verify_csrf_token')) {
+    function verify_csrf_token($key_or_token, $submitted = null): bool
+    {
+        ensure_session_started();
+        if (func_num_args() >= 2) {
+            $key = (string)$key_or_token;
+            $token = (string)$submitted;
+        } else {
+            $key = 'csrf_token';
+            $token = (string)$key_or_token;
+        }
+        if (empty($_SESSION[$key]) || $token === '') {
+            return false;
+        }
+        return hash_equals((string)$_SESSION[$key], $token);
     }
-    return hash_equals($_SESSION[$key], $submitted);
 }
 
 function fetch_bus_schedule(mysqli $cn, int $tt_id): ?array

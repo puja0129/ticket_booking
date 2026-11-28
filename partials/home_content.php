@@ -84,13 +84,13 @@ if ($res_sc && ($row_sc = mysqli_fetch_assoc($res_sc))) {
             <div class="gsrtc-search-card">
                 <div class="gsrtc-search-head">
                     <h2><i class="fa-solid fa-magnifying-glass text-primary"></i> Find &amp; Book Your Bus</h2>
-                    <span class="gsrtc-search-tag"><i class="fa-solid fa-shield-check mr-1"></i> Official Timetable &amp; Instant E-Ticket</span>
+                    <span class="gsrtc-search-tag"><i class="fa-solid fa-shield-halved mr-1"></i> Official Timetable &amp; Instant E-Ticket</span>
                 </div>
 
-                <form action="book.php" method="post">
+                <form action="book.php" method="post" id="homeBusSearchForm" novalidate>
                     <div class="row align-items-end">
                         <div class="col-lg-3 col-md-6 mb-3 mb-lg-0">
-                            <label class="gsrtc-field-label" for="homeSource">From (Source)</label>
+                            <label class="gsrtc-field-label" for="homeSource">From (Source) <span class="text-danger">*</span></label>
                             <div class="gsrtc-input-wrap">
                                 <i class="fa-solid fa-location-dot gsrtc-input-icon"></i>
                                 <select name="source" id="homeSource" class="gsrtc-control gsrtc-control-icon" required>
@@ -105,7 +105,7 @@ if ($res_sc && ($row_sc = mysqli_fetch_assoc($res_sc))) {
                         </div>
 
                         <div class="col-lg-3 col-md-6 mb-3 mb-lg-0">
-                            <label class="gsrtc-field-label" for="homeDestination">To (Destination)</label>
+                            <label class="gsrtc-field-label" for="homeDestination">To (Destination) <span class="text-danger">*</span></label>
                             <div class="gsrtc-input-wrap">
                                 <i class="fa-solid fa-map-pin gsrtc-input-icon"></i>
                                 <select name="destination" id="homeDestination" class="gsrtc-control gsrtc-control-icon" required>
@@ -120,13 +120,13 @@ if ($res_sc && ($row_sc = mysqli_fetch_assoc($res_sc))) {
                         </div>
 
                         <div class="col-lg-2 col-md-6 mb-3 mb-lg-0">
-                            <label class="gsrtc-field-label" for="homeJourneyDate">Journey Date</label>
+                            <label class="gsrtc-field-label" for="homeJourneyDate">Journey Date <span class="text-danger">*</span></label>
                             <div class="gsrtc-input-wrap">
                                 <i class="fa-regular fa-calendar gsrtc-input-icon"></i>
                                 <input type="date" name="journey_date" id="homeJourneyDate"
                                        class="gsrtc-control gsrtc-control-icon"
                                        value="<?php echo date('Y-m-d'); ?>"
-                                       min="<?php echo date('Y-m-d'); ?>">
+                                       min="<?php echo date('Y-m-d'); ?>" required>
                             </div>
                         </div>
 
@@ -151,6 +151,7 @@ if ($res_sc && ($row_sc = mysqli_fetch_assoc($res_sc))) {
                             </button>
                         </div>
                     </div>
+                    <div id="homeSearchError" class="alert alert-warning mt-3 mb-0 py-2 small d-none" role="alert"></div>
                 </form>
             </div>
         </div>
@@ -296,3 +297,59 @@ if ($res_sc && ($row_sc = mysqli_fetch_assoc($res_sc))) {
         </div>
     </div>
 </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var searchForm = document.getElementById('homeBusSearchForm');
+    var srcEl = document.getElementById('homeSource');
+    var dstEl = document.getElementById('homeDestination');
+    var dateEl = document.getElementById('homeJourneyDate');
+    var errEl = document.getElementById('homeSearchError');
+    if (!searchForm || !srcEl || !dstEl || !dateEl) return;
+
+    function showSearchError(msg, focusEl) {
+        if (errEl) {
+            errEl.textContent = msg;
+            errEl.classList.remove('d-none');
+        }
+        if (typeof window.gsrtcToast === 'function') {
+            window.gsrtcToast(msg, 'warning', 'Search Validation');
+        }
+        if (focusEl) focusEl.focus();
+    }
+
+    searchForm.addEventListener('submit', function (e) {
+        [srcEl, dstEl, dateEl].forEach(function (el) { el.classList.remove('is-invalid'); });
+        if (errEl) errEl.classList.add('d-none');
+
+        var src = srcEl.value.trim();
+        var dst = dstEl.value.trim();
+        var jDate = dateEl.value.trim();
+        var today = dateEl.getAttribute('min') || '';
+
+        if (!src || src === '0') {
+            e.preventDefault();
+            srcEl.classList.add('is-invalid');
+            showSearchError('Please select a Source (From) city.', srcEl);
+            return;
+        }
+        if (!dst || dst === '0') {
+            e.preventDefault();
+            dstEl.classList.add('is-invalid');
+            showSearchError('Please select a Destination (To) city.', dstEl);
+            return;
+        }
+        if (src.toLowerCase() === dst.toLowerCase()) {
+            e.preventDefault();
+            dstEl.classList.add('is-invalid');
+            showSearchError('Source and Destination cannot be the same city.', dstEl);
+            return;
+        }
+        if (!jDate || (today && jDate < today)) {
+            e.preventDefault();
+            dateEl.classList.add('is-invalid');
+            showSearchError('Please choose today or a future Journey Date.', dateEl);
+        }
+    });
+});
+</script>

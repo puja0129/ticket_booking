@@ -15,13 +15,31 @@ if (!empty($_SESSION['r_username'])) {
 $source = trim((string)($_POST['source'] ?? $_GET['source'] ?? '0'));
 $destination = trim((string)($_POST['destination'] ?? $_GET['destination'] ?? '0'));
 $bt_id = (int)($_POST['bt_id'] ?? $_GET['bt_id'] ?? 0);
-$journey_date = trim((string)($_POST['journey_date'] ?? $_GET['journey_date'] ?? date('Y-m-d')));
-if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $journey_date) || $journey_date < date('Y-m-d')) {
+$raw_date = trim((string)($_POST['journey_date'] ?? $_GET['journey_date'] ?? ''));
+$date_warning = null;
+
+if ($raw_date === '') {
     $journey_date = date('Y-m-d');
+} else {
+    $dt_chk = DateTimeImmutable::createFromFormat('Y-m-d', $raw_date);
+    $is_valid_date = $dt_chk && $dt_chk->format('Y-m-d') === $raw_date;
+    if (!$is_valid_date || $raw_date < date('Y-m-d')) {
+        $journey_date = date('Y-m-d');
+        $date_warning = "Invalid or past journey date is not allowed. Showing schedules for today (" . $journey_date . ").";
+    } else {
+        $journey_date = $raw_date;
+    }
 }
 
 $rows = [];
-$search_submitted = ($source !== '' && $source !== '0' && $destination !== '' && $destination !== '0');
+$search_error = null;
+$has_valid_places = ($source !== '' && $source !== '0' && $destination !== '' && $destination !== '0');
+if ($has_valid_places && strcasecmp($source, $destination) === 0) {
+    $search_error = "Source and Destination cannot be the same city (" . $source . "). Please select two different cities.";
+    $search_submitted = false;
+} else {
+    $search_submitted = $has_valid_places;
+}
 
 if ($search_submitted) {
     $route_name_guess = $source . '-' . $destination;
@@ -94,7 +112,20 @@ if ($search_submitted) {
             <div class="booking-step"><span class="step-num">4</span> E-Ticket</div>
         </div>
 
-        <?php if (!$search_submitted): ?>
+        <?php if (!empty($date_warning)): ?>
+            <div class="alert alert-warning mb-4" role="alert">
+                <i class="fa-solid fa-calendar-xmark mr-1"></i> <?php echo e($date_warning); ?>
+            </div>
+        <?php endif; ?>
+
+        <?php if (!empty($search_error)): ?>
+            <div class="gsrtc-surface-card text-center py-5">
+                <i class="fa-solid fa-triangle-exclamation fa-2x text-warning mb-3"></i>
+                <h4>Invalid Route Selection</h4>
+                <p class="text-muted mb-4"><?php echo e($search_error); ?></p>
+                <a href="<?php echo e($home_link); ?>" class="gsrtc-btn gsrtc-btn-navy">Choose Different Cities</a>
+            </div>
+        <?php elseif (!$search_submitted): ?>
             <div class="gsrtc-surface-card text-center py-5">
                 <i class="fa-solid fa-route fa-2x text-primary mb-3"></i>
                 <h4>Please Select Both Source and Destination</h4>

@@ -1,33 +1,10 @@
 <?php
-include("connect.php");
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-if (empty($_SESSION["d_username"])) {
-    header("location:login.php");
-    exit;
-}
+require_once(__DIR__ . '/connect.php');
+require_once(__DIR__ . '/auth_helpers.php');
 
-$username = $_SESSION['d_username'];
-$dm_id = 0;
-$logged_dm_name = 'Depo Manager';
-
-$stmt_dm = mysqli_prepare($cn, "SELECT dm_id, dm_name FROM depo_manager WHERE dm_email = ? LIMIT 1");
-if ($stmt_dm) {
-    mysqli_stmt_bind_param($stmt_dm, "s", $username);
-    mysqli_stmt_execute($stmt_dm);
-    $res_dm = mysqli_stmt_get_result($stmt_dm);
-    if ($row_dm = mysqli_fetch_assoc($res_dm)) {
-        $dm_id = (int)$row_dm['dm_id'];
-        $logged_dm_name = trim((string)$row_dm['dm_name']);
-    }
-    mysqli_stmt_close($stmt_dm);
-}
-if ($dm_id <= 0) {
-    header("location:login.php");
-    exit;
-}
-
+$dm_account = require_depo_auth($cn, false);
+$dm_id = (int)$dm_account['dm_id'];
+$logged_dm_name = trim((string)$dm_account['dm_name']);
 $current_page = basename($_SERVER['PHP_SELF']);
 ?>
 <!DOCTYPE html>
@@ -39,7 +16,6 @@ $current_page = basename($_SERVER['PHP_SELF']);
     <title>Depo Manager Portal - GSRTC Bus Booking</title>
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/fontawesome-free-6.6.0-web/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/modern-gsrtc.css">
     <link rel="stylesheet" href="css/payment.css">
 </head>
@@ -95,7 +71,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
                 </ul>
 
                 <div class="gsrtc-nav-actions">
-                    <span class="gsrtc-role-pill"><i class="fa-solid fa-user-tie"></i> <?php echo htmlspecialchars($logged_dm_name, ENT_QUOTES, 'UTF-8'); ?></span>
+                    <span class="gsrtc-role-pill"><i class="fa-solid fa-user-tie"></i> <?php echo e($logged_dm_name); ?></span>
                     <a class="gsrtc-nav-btn gsrtc-nav-btn-outline" href="logout.php">
                         <i class="fa-solid fa-right-from-bracket"></i> Logout
                     </a>

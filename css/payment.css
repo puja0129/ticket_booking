@@ -548,9 +548,13 @@
 
 .ticket-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 16px;
     margin-bottom: 20px;
+}
+
+.ticket-grid > div {
+    min-width: 0;
 }
 
 .ticket-field-label {
@@ -564,6 +568,8 @@
     font-size: 15px;
     color: #0f172a;
     font-weight: 600;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .ticket-divider {
@@ -609,8 +615,35 @@
     }
 }
 
+@media (max-width: 575px) {
+    .gsrtc-flow {
+        padding: 22px 0 42px;
+    }
+    .gsrtc-hero-bar {
+        padding: 18px;
+    }
+    .gsrtc-hero-bar h2 {
+        font-size: 20px;
+    }
+    .booking-stepper {
+        padding: 12px 14px;
+        gap: 8px;
+    }
+    .ticket-route-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left !important;
+    }
+    .ticket-route-banner .text-center,
+    .ticket-route-banner .text-md-right {
+        text-align: left !important;
+    }
+}
+
 /* Clean Print Layout for Ticket */
 @media print {
+    .gsrtc-header,
+    .gsrtc-footer,
     .header_section,
     .footer_section,
     .copyright_section,

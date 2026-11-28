@@ -42,8 +42,8 @@ $res = mysqli_query($cn, $q);
                     <th>Schedule / Route</th>
                     <th>Passenger</th>
                     <th>Passengers (A / C / SL)</th>
-                    <th>Booked Day</th>
-                    <th>Journey Date</th>
+                    <th>Journey Date / Day</th>
+                    <th>Booking Date</th>
                     <th>Total Fare</th>
                     <th>Transaction ID</th>
                     <th>Method</th>

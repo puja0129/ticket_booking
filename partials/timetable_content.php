@@ -62,7 +62,7 @@ if ($res) {
                     </thead>
                     <tbody>
                         <?php foreach ($schedules as $row): ?>
-                            <tr>
+                            <tr class="gsrtc-timetable-row">
                                 <td><strong>#<?php echo (int)$row['tt_id']; ?></strong></td>
                                 <td>
                                     <strong><?php echo htmlspecialchars((string)($row['route_name'] ?? 'Route'), ENT_QUOTES, 'UTF-8'); ?></strong>
@@ -82,13 +82,18 @@ if ($res) {
                                 <td>
                                     <form action="book_now.php" method="post" class="m-0">
                                         <input type="hidden" name="tt_id" value="<?php echo (int)$row['tt_id']; ?>">
-                                        <button type="submit" class="gsrtc-btn gsrtc-btn-navy py-1 px-3" style="font-size: 12.5px;">
+                                        <button type="submit" class="gsrtc-btn gsrtc-btn-navy py-1 px-3" style="font-size: 12.5px; white-space: nowrap;">
                                             Book
                                         </button>
                                     </form>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
+                        <tr id="timetableNoMatch" style="<?php echo empty($schedules) ? '' : 'display: none;'; ?>">
+                            <td colspan="9" class="text-center text-muted py-4">
+                                <i class="fa-solid fa-magnifying-glass mr-2"></i>No scheduled routes match your filter.
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -100,13 +105,22 @@ if ($res) {
 document.addEventListener('DOMContentLoaded', function () {
     var input = document.getElementById('timetableSearch');
     var table = document.getElementById('timetableTable');
+    var emptyRow = document.getElementById('timetableNoMatch');
     if (input && table) {
         input.addEventListener('input', function () {
             var q = this.value.trim().toLowerCase();
-            var rows = table.querySelectorAll('tbody tr');
+            var rows = table.querySelectorAll('tbody tr.gsrtc-timetable-row');
+            var visibleCount = 0;
             rows.forEach(function (tr) {
-                tr.style.display = tr.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+                var matched = tr.textContent.toLowerCase().indexOf(q) !== -1;
+                tr.style.display = matched ? '' : 'none';
+                if (matched) {
+                    visibleCount++;
+                }
             });
+            if (emptyRow) {
+                emptyRow.style.display = visibleCount === 0 ? '' : 'none';
+            }
         });
     }
 });

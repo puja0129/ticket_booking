@@ -21,7 +21,7 @@ $gallery_items = [
 <section class="gsrtc-section-compact">
     <div class="container">
         <div class="d-flex justify-content-between align-items-center flex-wrap mb-4" style="gap: 10px;">
-            <div class="btn-group" role="group" aria-label="Filter gallery">
+            <div class="d-flex flex-wrap" style="gap: 8px;" role="group" aria-label="Filter gallery">
                 <button type="button" class="gsrtc-btn gsrtc-btn-navy gallery-filter-btn" data-filter="all">All Photos (<?php echo count($gallery_items); ?>)</button>
                 <button type="button" class="gsrtc-btn gsrtc-btn-light gallery-filter-btn" data-filter="specs">Coach Specifications</button>
                 <button type="button" class="gsrtc-btn gsrtc-btn-light gallery-filter-btn" data-filter="fleet">Special Services</button>
@@ -59,7 +59,7 @@ $gallery_items = [
                 </button>
             </div>
             <div class="modal-body text-center bg-light p-3">
-                <img src="" id="lightboxImg" alt="Preview" class="img-fluid rounded" style="max-height: 75vh;">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" id="lightboxImg" alt="Preview" class="img-fluid rounded" style="max-height: 75vh;">
             </div>
         </div>
     </div>

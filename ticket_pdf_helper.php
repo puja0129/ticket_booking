@@ -33,6 +33,16 @@ class GsrtcTicketPdf extends FPDF
         return $text;
     }
 
+    public function fitFontSize(string $style, float $maxPt, float $minPt, float $maxWidth, string $safeStr): void
+    {
+        $size = $maxPt;
+        $this->SetFont('Arial', $style, $size);
+        while ($size > $minPt && $this->GetStringWidth($safeStr) > $maxWidth) {
+            $size -= 0.5;
+            $this->SetFont('Arial', $style, $size);
+        }
+    }
+
     public function fmtRs(float $amount): string
     {
         return 'Rs. ' . number_format($amount, 2);
@@ -305,7 +315,7 @@ function generate_gsrtc_ticket_pdf_bytes(array $ticket, array $fare_parts): stri
     $pdf->Cell(58.0, 3.8, 'FROM (ORIGIN)', 0, 1, 'L');
 
     $pdf->SetXY($pdf->innerLeft + 4.0, $routeY + 7.5);
-    $pdf->SetFont('Arial', 'B', 13.0);
+    $pdf->fitFontSize('B', 13.0, 9.0, 56.0, $pdf->safeText($source));
     $pdf->SetTextColor(0, 47, 108);
     $pdf->Cell(58.0, 6.5, $pdf->safeText($source), 0, 1, 'L');
 
@@ -318,12 +328,12 @@ function generate_gsrtc_ticket_pdf_bytes(array $ticket, array $fare_parts): stri
     $pdf->SetFillColor(0, 47, 108);
     $pdf->Rect($pdf->innerLeft + 65.0, $routeY + 4.2, 44.0, 6.2, 'F');
     $pdf->SetXY($pdf->innerLeft + 65.0, $routeY + 4.2);
-    $pdf->SetFont('Arial', 'B', 8.0);
+    $pdf->fitFontSize('B', 8.0, 6.0, 41.0, $pdf->safeText($busType));
     $pdf->SetTextColor(50, 202, 235);
     $pdf->Cell(44.0, 6.2, $pdf->safeText($busType), 0, 1, 'C');
 
     $pdf->SetXY($pdf->innerLeft + 61.0, $routeY + 12.0);
-    $pdf->SetFont('Arial', 'B', 8.2);
+    $pdf->fitFontSize('B', 8.2, 6.5, 50.0, $pdf->safeText($routeName));
     $pdf->SetTextColor(0, 47, 108);
     $pdf->Cell(52.0, 4.5, $pdf->safeText($routeName), 0, 1, 'C');
 
@@ -340,7 +350,7 @@ function generate_gsrtc_ticket_pdf_bytes(array $ticket, array $fare_parts): stri
     $pdf->Cell(58.0, 3.8, 'TO (DESTINATION)', 0, 1, 'R');
 
     $pdf->SetXY($pdf->innerLeft + 112.0, $routeY + 7.5);
-    $pdf->SetFont('Arial', 'B', 13.0);
+    $pdf->fitFontSize('B', 13.0, 9.0, 56.0, $pdf->safeText($destination));
     $pdf->SetTextColor(0, 47, 108);
     $pdf->Cell(58.0, 6.5, $pdf->safeText($destination), 0, 1, 'R');
 

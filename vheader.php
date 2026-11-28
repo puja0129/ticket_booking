@@ -10,30 +10,31 @@ $current_page = basename($_SERVER['PHP_SELF']);
     <title>GSRTC Bus Booking Portal</title>
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/fontawesome-free-6.6.0-web/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/modern-gsrtc.css">
     <link rel="stylesheet" href="css/payment.css">
 </head>
 <body class="gsrtc-app">
-<header class="gsrtc-header">
-    <div class="container">
-        <nav class="navbar navbar-expand-lg navbar-light gsrtc-navbar">
+<header class="gsrtc-header gsrtc-portal-header">
+    <div class="gsrtc-header-container">
+        <nav class="navbar navbar-expand-lg navbar-light gsrtc-navbar" aria-label="Main navigation">
             <a class="gsrtc-brand" href="index.php">
                 <span class="gsrtc-brand-logo"><img src="images/logo3.jpg" alt="GSRTC Logo"></span>
                 <span class="gsrtc-brand-text">
-                    <span class="gsrtc-brand-title">GSRTC</span>
+                    <span class="gsrtc-brand-title">GSRTC<span class="gsrtc-brand-dot" aria-hidden="true"></span></span>
                     <span class="gsrtc-brand-sub">Bus Booking Portal</span>
                 </span>
             </a>
 
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            <button class="navbar-toggler gsrtc-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
                     aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
+                <span class="gsrtc-burger" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav mr-auto">
-                    <li class="nav-item <?php echo $current_page === 'index.php' ? 'active' : ''; ?>">
+                <ul class="navbar-nav mx-lg-auto gsrtc-portal-nav">
+                    <li class="nav-item <?php echo in_array($current_page, ['index.php', 'book.php'], true) ? 'active' : ''; ?>">
                         <a class="nav-link" href="index.php">Home</a>
                     </li>
                     <li class="nav-item <?php echo $current_page === 'v_about.php' ? 'active' : ''; ?>">
@@ -46,12 +47,28 @@ $current_page = basename($_SERVER['PHP_SELF']);
                         <a class="nav-link" href="v_time_table.php">Time-Table</a>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="vBusPassDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Bus Pass Form
+                        <a class="nav-link dropdown-toggle gsrtc-dd-toggle" href="#" id="vBusPassDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <span>Bus Pass Form</span>
+                            <i class="fa-solid fa-chevron-down gsrtc-caret" aria-hidden="true"></i>
                         </a>
-                        <div class="dropdown-menu" aria-labelledby="vBusPassDropdown">
-                            <a class="dropdown-item" href="Student-Pass-Form.pdf" download><i class="fa-solid fa-graduation-cap text-primary"></i> Student Pass Form</a>
-                            <a class="dropdown-item" href="Passenger-Pass-Application-Form.pdf" download><i class="fa-solid fa-id-card text-info"></i> Passenger Pass Form</a>
+                        <div class="dropdown-menu gsrtc-dd-menu" aria-labelledby="vBusPassDropdown">
+                            <div class="gsrtc-dd-head">Official Bus Pass Forms</div>
+                            <a class="dropdown-item gsrtc-dd-item" href="Student-Pass-Form.pdf" download>
+                                <span class="gsrtc-dd-ico gsrtc-dd-ico-blue"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+                                <span class="gsrtc-dd-meta">
+                                    <span class="gsrtc-dd-title">Student Pass Form</span>
+                                    <span class="gsrtc-dd-sub">Download PDF application</span>
+                                </span>
+                                <i class="fa-solid fa-download gsrtc-dd-dl" aria-hidden="true"></i>
+                            </a>
+                            <a class="dropdown-item gsrtc-dd-item" href="Passenger-Pass-Application-Form.pdf" download>
+                                <span class="gsrtc-dd-ico gsrtc-dd-ico-cyan"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span>
+                                <span class="gsrtc-dd-meta">
+                                    <span class="gsrtc-dd-title">Passenger Pass Form</span>
+                                    <span class="gsrtc-dd-sub">Download PDF application</span>
+                                </span>
+                                <i class="fa-solid fa-download gsrtc-dd-dl" aria-hidden="true"></i>
+                            </a>
                         </div>
                     </li>
                     <li class="nav-item <?php echo $current_page === 'v_contactus.php' ? 'active' : ''; ?>">
@@ -61,10 +78,12 @@ $current_page = basename($_SERVER['PHP_SELF']);
 
                 <div class="gsrtc-nav-actions">
                     <a class="gsrtc-nav-btn gsrtc-nav-btn-outline <?php echo $current_page === 'user_registration.php' ? 'active' : ''; ?>" href="user_registration.php">
-                        <i class="fa-solid fa-user-plus"></i> Register
+                        <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                        <span>Register</span>
                     </a>
                     <a class="gsrtc-nav-btn gsrtc-nav-btn-solid <?php echo $current_page === 'login.php' ? 'active' : ''; ?>" href="login.php">
-                        <i class="fa-solid fa-right-to-bracket"></i> Login
+                        <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                        <span>Login</span>
                     </a>
                 </div>
             </div>
