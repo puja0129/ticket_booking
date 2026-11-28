@@ -3,91 +3,90 @@ $current_page = basename($_SERVER['PHP_SELF']);
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>GSRTC Bus Booking Portal</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/fontawesome-free-6.6.0-web/css/all.min.css">
     <link rel="stylesheet" href="css/modern-gsrtc.css">
     <link rel="stylesheet" href="css/payment.css">
 </head>
+
 <body class="gsrtc-app">
-<header class="gsrtc-header gsrtc-portal-header">
-    <div class="gsrtc-header-container">
-        <nav class="navbar navbar-expand-lg navbar-light gsrtc-navbar" aria-label="Main navigation">
-            <a class="gsrtc-brand" href="index.php">
-                <span class="gsrtc-brand-logo"><img src="images/logo3.jpg" alt="GSRTC Logo"></span>
-                <span class="gsrtc-brand-text">
-                    <span class="gsrtc-brand-title">GSRTC<span class="gsrtc-brand-dot" aria-hidden="true"></span></span>
-                    <span class="gsrtc-brand-sub">Bus Booking Portal</span>
-                </span>
-            </a>
+<header class="site-header" id="gsrtcSiteHeader">
+    <div class="site-header-inner">
+        <a class="site-brand" href="index.php">
+            <span class="site-brand-mark"><img src="images/logo3.jpg" alt="GSRTC Logo"></span>
+            <span class="site-brand-divider" aria-hidden="true"></span>
+            <span class="site-brand-copy">
+                <span class="site-brand-name">GSRTC</span>
+                <span class="site-brand-tag">Bus Booking Portal</span>
+            </span>
+        </a>
 
-            <button class="navbar-toggler gsrtc-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="gsrtc-burger" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                </span>
-            </button>
+        <div class="site-nav-panel" id="siteNavPanel">
+            <nav class="site-nav" aria-label="Main navigation">
+                <a class="site-nav-link <?php echo in_array($current_page, ['index.php', 'book.php'], true) ? 'is-active' : ''; ?>" href="index.php">Home</a>
+                <a class="site-nav-link <?php echo $current_page === 'v_about.php' ? 'is-active' : ''; ?>" href="v_about.php">About</a>
+                <a class="site-nav-link <?php echo $current_page === 'v_photogallery.php' ? 'is-active' : ''; ?>" href="v_photogallery.php">Photo Gallery</a>
+                <a class="site-nav-link <?php echo $current_page === 'v_time_table.php' ? 'is-active' : ''; ?>" href="v_time_table.php">Time-Table</a>
 
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav mx-lg-auto gsrtc-portal-nav">
-                    <li class="nav-item <?php echo in_array($current_page, ['index.php', 'book.php'], true) ? 'active' : ''; ?>">
-                        <a class="nav-link" href="index.php">Home</a>
-                    </li>
-                    <li class="nav-item <?php echo $current_page === 'v_about.php' ? 'active' : ''; ?>">
-                        <a class="nav-link" href="v_about.php">About</a>
-                    </li>
-                    <li class="nav-item <?php echo $current_page === 'v_photogallery.php' ? 'active' : ''; ?>">
-                        <a class="nav-link" href="v_photogallery.php">Photo Gallery</a>
-                    </li>
-                    <li class="nav-item <?php echo $current_page === 'v_time_table.php' ? 'active' : ''; ?>">
-                        <a class="nav-link" href="v_time_table.php">Time-Table</a>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle gsrtc-dd-toggle" href="#" id="vBusPassDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <span>Bus Pass Form</span>
-                            <i class="fa-solid fa-chevron-down gsrtc-caret" aria-hidden="true"></i>
+                <div class="site-dd">
+                    <button type="button" class="site-nav-link site-dd-trigger" id="vBusPassDropdown"
+                            aria-haspopup="true" aria-expanded="false" aria-controls="vBusPassMenu">
+                        <span>Bus Pass Form</span>
+                        <i class="fa-solid fa-chevron-down site-dd-caret" aria-hidden="true"></i>
+                    </button>
+                    <div class="site-dd-panel" id="vBusPassMenu" role="menu" aria-labelledby="vBusPassDropdown">
+                        <div class="site-dd-caption">Official Bus Pass Applications</div>
+                        <a class="site-dd-link" role="menuitem" href="Student-Pass-Form.pdf" download>
+                            <span class="site-dd-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+                            <span class="site-dd-text">
+                                <strong>Student Pass Form</strong>
+                                <span>Concessional application (PDF)</span>
+                            </span>
+                            <i class="fa-solid fa-download site-dd-dl" aria-hidden="true"></i>
                         </a>
-                        <div class="dropdown-menu gsrtc-dd-menu" aria-labelledby="vBusPassDropdown">
-                            <div class="gsrtc-dd-head">Official Bus Pass Forms</div>
-                            <a class="dropdown-item gsrtc-dd-item" href="Student-Pass-Form.pdf" download>
-                                <span class="gsrtc-dd-ico gsrtc-dd-ico-blue"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
-                                <span class="gsrtc-dd-meta">
-                                    <span class="gsrtc-dd-title">Student Pass Form</span>
-                                    <span class="gsrtc-dd-sub">Download PDF application</span>
-                                </span>
-                                <i class="fa-solid fa-download gsrtc-dd-dl" aria-hidden="true"></i>
-                            </a>
-                            <a class="dropdown-item gsrtc-dd-item" href="Passenger-Pass-Application-Form.pdf" download>
-                                <span class="gsrtc-dd-ico gsrtc-dd-ico-cyan"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span>
-                                <span class="gsrtc-dd-meta">
-                                    <span class="gsrtc-dd-title">Passenger Pass Form</span>
-                                    <span class="gsrtc-dd-sub">Download PDF application</span>
-                                </span>
-                                <i class="fa-solid fa-download gsrtc-dd-dl" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                    </li>
-                    <li class="nav-item <?php echo $current_page === 'v_contactus.php' ? 'active' : ''; ?>">
-                        <a class="nav-link" href="v_contactus.php">Contact Us</a>
-                    </li>
-                </ul>
-
-                <div class="gsrtc-nav-actions">
-                    <a class="gsrtc-nav-btn gsrtc-nav-btn-outline <?php echo $current_page === 'user_registration.php' ? 'active' : ''; ?>" href="user_registration.php">
-                        <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
-                        <span>Register</span>
-                    </a>
-                    <a class="gsrtc-nav-btn gsrtc-nav-btn-solid <?php echo $current_page === 'login.php' ? 'active' : ''; ?>" href="login.php">
-                        <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
-                        <span>Login</span>
-                    </a>
+                        <a class="site-dd-link" role="menuitem" href="Passenger-Pass-Application-Form.pdf" download>
+                            <span class="site-dd-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span>
+                            <span class="site-dd-text">
+                                <strong>Passenger Pass Form</strong>
+                                <span>General pass application (PDF)</span>
+                            </span>
+                            <i class="fa-solid fa-download site-dd-dl" aria-hidden="true"></i>
+                        </a>
+                    </div>
                 </div>
+
+                <a class="site-nav-link <?php echo $current_page === 'v_contactus.php' ? 'is-active' : ''; ?>" href="v_contactus.php">Contact Us</a>
+            </nav>
+
+            <div class="site-auth">
+                <a class="site-btn site-btn-outline <?php echo $current_page === 'user_registration.php' ? 'is-active' : ''; ?>" href="user_registration.php">
+                    <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                    <span>Register</span>
+                </a>
+                <a class="site-btn site-btn-solid <?php echo $current_page === 'login.php' ? 'is-active' : ''; ?>" href="login.php">
+                    <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                    <span>Login</span>
+                </a>
             </div>
-        </nav>
+        </div>
+
+        <button type="button" class="site-menu-btn" id="siteMenuToggle"
+                aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteNavPanel">
+            <span class="site-menu-bars" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </span>
+        </button>
     </div>
+    <div class="site-nav-backdrop" id="siteNavBackdrop" aria-hidden="true"></div>
 </header>
 <main class="gsrtc-main">

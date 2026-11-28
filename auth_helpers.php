@@ -419,6 +419,10 @@ function render_forbidden_page($requiredRoleLabel, $currentRole)
     $backLabel = $currentRole ? 'Return to My Dashboard' : 'Go to Login';
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">';
     echo '<title>403 Access Denied | GSRTC Portal</title>';
+    echo '<link rel="icon" type="image/x-icon" href="favicon.ico">';
+    echo '<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">';
+    echo '<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">';
+    echo '<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">';
     echo '<link rel="stylesheet" href="css/bootstrap.min.css">';
     echo '<style>body{background:#f1f5f9;font-family:Poppins,Segoe UI,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;}';
     echo '.box{background:#fff;border:1px solid #dce5f1;border-radius:16px;padding:36px;max-width:460px;width:100%;text-align:center;box-shadow:0 16px 38px rgba(0,47,108,.10);}';

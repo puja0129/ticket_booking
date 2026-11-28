@@ -462,39 +462,12 @@ function generate_gsrtc_ticket_pdf_bytes(array $ticket, array $fare_parts): stri
         true
     );
 
-    $pdf->SetY($pdf->GetY() + 5.0);
+    $pdf->SetY($pdf->GetY() + 4.5);
 
     // ------------------------------------------------------------------
-    // 7. Verification Reference, Customer Support & Travel Reminder Footer
+    // 7. Customer Support Footer
     // ------------------------------------------------------------------
-    $verY = $pdf->GetY();
-    $pdf->SetFillColor(248, 250, 252);
-    $pdf->SetDrawColor(214, 224, 236);
-    $pdf->Rect($pdf->innerLeft, $verY, $pdf->innerWidth, 16.0, 'DF');
-
-    $pdf->SetFillColor(0, 47, 108);
-    $pdf->Rect($pdf->innerLeft, $verY, 2.2, 16.0, 'F');
-
-    $pdf->SetXY($pdf->innerLeft + 5.0, $verY + 2.2);
-    $pdf->SetFont('Arial', 'B', 8.0);
-    $pdf->SetTextColor(0, 47, 108);
-    $pdf->Cell($pdf->innerWidth - 8.0, 4.2, 'TICKET VERIFICATION & TRAVEL INSTRUCTIONS', 0, 1, 'L');
-
-    $pdf->SetXY($pdf->innerLeft + 5.0, $verY + 6.6);
-    $pdf->SetFont('Arial', '', 7.8);
-    $pdf->SetTextColor(51, 65, 85);
-    $pdf->MultiCell(
-        $pdf->innerWidth - 8.0,
-        3.9,
-        $pdf->safeText(
-            'Verify at verify_ticket.php using Booking ID #' . $bookingId . ' & Txn ' . $txnId . '. ' .
-            'Arrive at the boarding terminal 15 minutes before departure and carry a valid photo ID.'
-        ),
-        0,
-        'L'
-    );
-
-    $footY = $verY + 19.0;
+    $footY = $pdf->GetY();
     $pdf->SetFillColor(255, 251, 235);
     $pdf->SetDrawColor(253, 230, 138);
     $pdf->Rect($pdf->innerLeft, $footY, $pdf->innerWidth, 13.5, 'DF');
