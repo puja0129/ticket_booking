@@ -9,7 +9,8 @@ $is_dm_logged_in = !empty($_SESSION['d_username']);
         <div class="row">
             <div class="col-lg-5 col-md-6 mb-4 mb-lg-0">
                 <div class="d-flex align-items-center mb-3" style="gap: 10px;">
-                    <span class="gsrtc-brand-logo"><img src="images/logo3.jpg" alt="GSRTC Logo"></span>
+                    <span class="gsrtc-brand-logo"><img src="images/logo3.jpg" alt="GSRTC Logo" width="43"
+                            height="28"></span>
                     <div>
                         <div style="font-size: 18px; font-weight: 800; color: #ffffff; line-height: 1.1;">GSRTC Portal
                         </div>
@@ -92,8 +93,8 @@ echo render_toast_payload();
 <script src="js/jquery.min.js"></script>
 <script src="js/popper.min.js"></script>
 <script src="js/bootstrap.bundle.min.js"></script>
-<script src="js/custom.js"></script>
-<script src="js/gsrtc-ui.js"></script>
+<script src="js/custom.js?v=<?php echo (int) @filemtime(__DIR__ . '/js/custom.js'); ?>"></script>
+<script src="js/gsrtc-ui.js?v=<?php echo (int) @filemtime(__DIR__ . '/js/gsrtc-ui.js'); ?>"></script>
 </body>
 
 </html>

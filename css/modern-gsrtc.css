@@ -124,13 +124,16 @@ main.gsrtc-main {
     align-items: center;
     justify-content: center;
     width: 44px;
-    height: 30px;
+    height: 28px;
+    overflow: hidden;
     flex-shrink: 0;
 }
 
 .site-brand-mark img {
     max-height: 28px;
+    max-width: 44px;
     width: auto;
+    height: 28px;
     object-fit: contain;
     display: block;
 }
@@ -507,19 +510,62 @@ main.gsrtc-main {
 
 @media (min-width: 992px) and (max-width: 1220px) {
     .site-header-inner {
-        padding: 0 18px;
-        gap: 14px;
+        padding: 0 14px;
+        gap: 10px;
     }
-    .site-nav-passenger .site-nav-link {
+    .site-nav-panel {
+        gap: 10px;
+    }
+    .site-nav {
+        gap: 1px;
+    }
+    .site-nav-link {
         padding: 0 9px;
         font-size: 13px;
     }
+    .site-nav-passenger .site-nav-link {
+        padding: 0 7px;
+        font-size: 12.75px;
+    }
     .site-user-chip {
-        max-width: 135px;
-        padding: 0 10px;
+        max-width: 126px;
+        padding: 0 9px;
+        font-size: 12.25px;
+    }
+    .site-auth {
+        gap: 7px;
     }
     .site-btn {
-        padding: 0 12px;
+        padding: 0 11px;
+        font-size: 12.75px;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1120px) {
+    .site-brand {
+        gap: 8px;
+    }
+    .site-brand-name {
+        font-size: 17px;
+    }
+    .site-brand-tag {
+        font-size: 9px;
+        letter-spacing: 0.08em;
+    }
+    .site-nav-passenger .site-nav-link {
+        padding: 0 5.5px;
+        font-size: 12.25px;
+        gap: 4px;
+    }
+    .site-user-chip {
+        max-width: 106px;
+        padding: 0 8px;
+        font-size: 12px;
+    }
+    .site-btn {
+        padding: 0 9px;
+        font-size: 12.25px;
+        gap: 5px;
     }
 }
 
@@ -1635,6 +1681,7 @@ select.gsrtc-control.gsrtc-control-icon {
 }
 
 @media print {
+    .site-header,
     .gsrtc-header,
     .gsrtc-footer,
     .gsrtc-toast-container,

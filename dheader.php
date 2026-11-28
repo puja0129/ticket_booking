@@ -20,15 +20,15 @@ $current_page = basename($_SERVER['PHP_SELF']);
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/fontawesome-free-6.6.0-web/css/all.min.css">
-    <link rel="stylesheet" href="css/modern-gsrtc.css">
-    <link rel="stylesheet" href="css/payment.css">
+    <link rel="stylesheet" href="css/modern-gsrtc.css?v=<?php echo (int)@filemtime(__DIR__ . '/css/modern-gsrtc.css'); ?>">
+    <link rel="stylesheet" href="css/payment.css?v=<?php echo (int)@filemtime(__DIR__ . '/css/payment.css'); ?>">
 </head>
 <body class="gsrtc-app">
 <header class="gsrtc-header">
     <div class="container-fluid px-lg-4">
         <nav class="navbar navbar-expand-lg navbar-light gsrtc-navbar">
             <a class="gsrtc-brand" href="depomanager_page.php">
-                <span class="gsrtc-brand-logo"><img src="images/logo3.jpg" alt="GSRTC Logo"></span>
+                <span class="gsrtc-brand-logo"><img src="images/logo3.jpg" alt="GSRTC Logo" width="43" height="28"></span>
                 <span class="gsrtc-brand-text">
                     <span class="gsrtc-brand-title">GSRTC</span>
                     <span class="gsrtc-brand-sub">Depo Manager</span>

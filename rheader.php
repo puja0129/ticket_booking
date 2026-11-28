@@ -20,14 +20,14 @@ $current_page = basename($_SERVER['PHP_SELF']);
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/fontawesome-free-6.6.0-web/css/all.min.css">
-    <link rel="stylesheet" href="css/modern-gsrtc.css">
-    <link rel="stylesheet" href="css/payment.css">
+    <link rel="stylesheet" href="css/modern-gsrtc.css?v=<?php echo (int)@filemtime(__DIR__ . '/css/modern-gsrtc.css'); ?>">
+    <link rel="stylesheet" href="css/payment.css?v=<?php echo (int)@filemtime(__DIR__ . '/css/payment.css'); ?>">
 </head>
 <body class="gsrtc-app">
 <header class="site-header" id="gsrtcSiteHeader">
     <div class="site-header-inner">
         <a class="site-brand" href="user_home.php">
-            <span class="site-brand-mark"><img src="images/logo3.jpg" alt="GSRTC Logo"></span>
+            <span class="site-brand-mark"><img src="images/logo3.jpg" alt="GSRTC Logo" width="43" height="28"></span>
             <span class="site-brand-divider" aria-hidden="true"></span>
             <span class="site-brand-copy">
                 <span class="site-brand-name">GSRTC</span>

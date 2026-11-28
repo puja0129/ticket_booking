@@ -31,7 +31,7 @@ if (!empty($parts[0])) {
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/fontawesome-free-6.6.0-web/css/all.min.css">
-    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/admin.css?v=<?php echo (int)@filemtime(__DIR__ . '/css/admin.css'); ?>">
 </head>
 <body class="admin-body">
 <div class="admin-shell" id="adminShell">

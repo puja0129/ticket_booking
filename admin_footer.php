@@ -12,7 +12,7 @@
 <script src="js/jquery.min.js"></script>
 <script src="js/popper.min.js"></script>
 <script src="js/bootstrap.bundle.min.js"></script>
-<script src="js/gsrtc-ui.js"></script>
+<script src="js/gsrtc-ui.js?v=<?php echo (int)@filemtime(__DIR__ . '/js/gsrtc-ui.js'); ?>"></script>
 <script>
 (function () {
     var shell = document.getElementById('adminShell');
