@@ -85,14 +85,6 @@ $current_page = basename($_SERVER['PHP_SELF']);
                 </a>
             </div>
         </div>
-
-        <button type="button" class="site-menu-btn" id="siteMenuToggle"
-                aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteNavPanel">
-            <span class="site-menu-bars" aria-hidden="true">
-                <span></span><span></span><span></span>
-            </span>
-        </button>
     </div>
-    <div class="site-nav-backdrop" id="siteNavBackdrop" aria-hidden="true"></div>
 </header>
 <main class="gsrtc-main">

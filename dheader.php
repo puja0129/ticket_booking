@@ -35,12 +35,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
                 </span>
             </a>
 
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <div class="navbar-collapse show" id="navbarSupportedContent">
                 <ul class="navbar-nav mr-auto">
                     <li class="nav-item <?php echo $current_page === 'depomanager_page.php' ? 'active' : ''; ?>">
                         <a class="nav-link" href="depomanager_page.php"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>

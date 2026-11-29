@@ -35,16 +35,11 @@ if (!empty($parts[0])) {
 </head>
 <body class="admin-body">
 <div class="admin-shell" id="adminShell">
-    <div class="admin-backdrop" id="adminBackdrop"></div>
-
     <?php include(__DIR__ . '/admin_sidebar.php'); ?>
 
     <div class="admin-main">
         <header class="admin-topbar">
             <div class="admin-topbar-left">
-                <button type="button" class="admin-toggle-btn" id="adminSidebarToggle" aria-label="Toggle navigation menu">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
                 <nav class="admin-breadcrumbs" aria-label="Breadcrumb">
                     <a href="admin_page.php"><i class="fa-solid fa-shield-halved mr-1"></i>Admin</a>
                     <?php foreach ($breadcrumbs as $idx => $crumb): ?>

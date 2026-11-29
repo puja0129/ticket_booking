@@ -1,4 +1,14 @@
 <?php
+// Initialize session before any output is sent.
+// vheader.php is the shared guest-portal header; it must start the session
+// here because pages like v_time_table.php, index.php, v_about.php include
+// this file without calling ensure_session_started() beforehand, yet
+// footer.php → render_toast_payload() → consume_toasts() needs an active session.
+if (!function_exists('ensure_session_started')) {
+    require_once(__DIR__ . '/auth_helpers.php');
+}
+ensure_session_started();
+
 $current_page = basename($_SERVER['PHP_SELF']);
 ?>
 <!DOCTYPE html>
@@ -79,14 +89,6 @@ $current_page = basename($_SERVER['PHP_SELF']);
                 </a>
             </div>
         </div>
-
-        <button type="button" class="site-menu-btn" id="siteMenuToggle"
-                aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteNavPanel">
-            <span class="site-menu-bars" aria-hidden="true">
-                <span></span><span></span><span></span>
-            </span>
-        </button>
     </div>
-    <div class="site-nav-backdrop" id="siteNavBackdrop" aria-hidden="true"></div>
 </header>
 <main class="gsrtc-main">

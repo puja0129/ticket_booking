@@ -1,4 +1,12 @@
 <?php
+// Ensure session is active before reading $_SESSION (defensive guard).
+// Normally the session is already started by the page's header include,
+// but this guard prevents a warning if footer is ever included standalone.
+if (!function_exists('ensure_session_started')) {
+    require_once(__DIR__ . '/auth_helpers.php');
+}
+ensure_session_started();
+
 $is_user_logged_in = !empty($_SESSION['r_username']);
 $is_admin_logged_in = !empty($_SESSION['username']);
 $is_dm_logged_in = !empty($_SESSION['d_username']);
