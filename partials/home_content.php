@@ -220,7 +220,7 @@ if ($res_sc && ($row_sc = mysqli_fetch_assoc($res_sc))) {
                         <p class="small text-muted mb-3 flex-grow-1">
                             <?php echo htmlspecialchars(ucfirst(trim((string)$bt['bt_description'])), ENT_QUOTES, 'UTF-8'); ?>
                         </p>
-                        <a href="<?php echo !empty($is_registered_home) ? 'r_time_table.php' : 'v_time_table.php'; ?>"
+                        <a href="<?php echo (!empty($is_registered_home) ? 'r_time_table.php' : 'v_time_table.php') . '?bt_id=' . (int)$bt['bt_id']; ?>"
                            class="small font-weight-bold text-primary">
                             Check Schedules <i class="fa-solid fa-arrow-right ml-1"></i>
                         </a>

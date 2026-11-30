@@ -1,27 +1,86 @@
 <?php
-$schedules = [];
-$q = "SELECT t.tt_id, t.arrival_time, t.departure_time, t.total_hours, t.fair_charge,
-             r.route_name, r.route_description,
-             b.bt_name,
-             d.dm_name
-      FROM time_table_master t
-      LEFT JOIN route_master r ON t.route_id = r.route_id
-      LEFT JOIN bus_type_master b ON t.bt_id = b.bt_id
-      LEFT JOIN depo_manager d ON t.dm_id = d.dm_id
-      ORDER BY t.tt_id ASC";
-$res = mysqli_query($cn, $q);
-if ($res) {
-    while ($r = mysqli_fetch_assoc($res)) {
-        $schedules[] = $r;
+$selected_bt_id = isset($_GET['bt_id']) ? (int)$_GET['bt_id'] : 0;
+$requested_category = trim((string)($_GET['category'] ?? ''));
+$selected_bt_name = '';
+$has_category_filter = false;
+
+if ($selected_bt_id > 0) {
+    $has_category_filter = true;
+    $stmt_bt = mysqli_prepare($cn, "SELECT bt_id, bt_name FROM bus_type_master WHERE bt_id = ? LIMIT 1");
+    if ($stmt_bt) {
+        mysqli_stmt_bind_param($stmt_bt, 'i', $selected_bt_id);
+        mysqli_stmt_execute($stmt_bt);
+        $res_bt = mysqli_stmt_get_result($stmt_bt);
+        if ($res_bt && ($bt_row = mysqli_fetch_assoc($res_bt))) {
+            $selected_bt_name = trim((string)$bt_row['bt_name']);
+        }
+        mysqli_stmt_close($stmt_bt);
+    }
+} elseif ($requested_category !== '') {
+    $has_category_filter = true;
+    $stmt_bt = mysqli_prepare($cn, "SELECT bt_id, bt_name FROM bus_type_master WHERE LOWER(TRIM(bt_name)) = LOWER(?) LIMIT 1");
+    if ($stmt_bt) {
+        mysqli_stmt_bind_param($stmt_bt, 's', $requested_category);
+        mysqli_stmt_execute($stmt_bt);
+        $res_bt = mysqli_stmt_get_result($stmt_bt);
+        if ($res_bt && ($bt_row = mysqli_fetch_assoc($res_bt))) {
+            $selected_bt_id = (int)$bt_row['bt_id'];
+            $selected_bt_name = trim((string)$bt_row['bt_name']);
+        }
+        mysqli_stmt_close($stmt_bt);
     }
 }
+
+$schedules = [];
+$base_query = "SELECT t.tt_id, t.arrival_time, t.departure_time, t.total_hours, t.fair_charge,
+                      r.route_name, r.route_description,
+                      b.bt_name,
+                      d.dm_name
+               FROM time_table_master t
+               LEFT JOIN route_master r ON t.route_id = r.route_id
+               LEFT JOIN bus_type_master b ON t.bt_id = b.bt_id
+               LEFT JOIN depo_manager d ON t.dm_id = d.dm_id";
+
+if ($has_category_filter) {
+    if ($selected_bt_id > 0) {
+        $stmt = mysqli_prepare($cn, $base_query . " WHERE t.bt_id = ? ORDER BY t.tt_id ASC");
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, 'i', $selected_bt_id);
+            mysqli_stmt_execute($stmt);
+            $res = mysqli_stmt_get_result($stmt);
+            if ($res) {
+                while ($r = mysqli_fetch_assoc($res)) {
+                    $schedules[] = $r;
+                }
+            }
+            mysqli_stmt_close($stmt);
+        }
+    }
+} else {
+    $res = mysqli_query($cn, $base_query . " ORDER BY t.tt_id ASC");
+    if ($res) {
+        while ($r = mysqli_fetch_assoc($res)) {
+            $schedules[] = $r;
+        }
+    }
+}
+
+$timetable_reset_url = basename($_SERVER['PHP_SELF'] ?? 'v_time_table.php');
 ?>
 
 <section class="gsrtc-page-banner">
     <div class="container d-flex justify-content-between align-items-center flex-wrap" style="gap: 12px;">
         <div>
-            <h1><i class="fa-solid fa-clock mr-2"></i>Bus Time-Table</h1>
-            <p>Browse all active GSRTC routes, bus categories, departure/arrival timings, and fares.</p>
+            <h1>
+                <i class="fa-solid fa-clock mr-2"></i>Bus Time-Table<?php if ($selected_bt_name !== ''): ?> &mdash; <?php echo htmlspecialchars($selected_bt_name, ENT_QUOTES, 'UTF-8'); ?><?php endif; ?>
+            </h1>
+            <p>
+                <?php if ($selected_bt_name !== ''): ?>
+                    Showing scheduled <strong><?php echo htmlspecialchars($selected_bt_name, ENT_QUOTES, 'UTF-8'); ?></strong> routes, departure/arrival timings, and fares.
+                <?php else: ?>
+                    Browse all active GSRTC routes, bus categories, departure/arrival timings, and fares.
+                <?php endif; ?>
+            </p>
         </div>
         <span class="demo-badge" style="background: rgba(50, 202, 235, 0.22); color: #9be8fa; font-size: 12px; padding: 6px 14px;">
             <?php echo count($schedules); ?> Scheduled Trips
@@ -33,14 +92,24 @@ if ($res) {
     <div class="container">
         <div class="gsrtc-surface-card">
             <div class="row align-items-center mb-3">
-                <div class="col-md-6 mb-2 mb-md-0">
-                    <h4 class="mb-0" style="color: var(--gsrtc-navy);">Scheduled Routes</h4>
+                <div class="col-md-6 mb-2 mb-md-0 d-flex align-items-center flex-wrap" style="gap: 10px;">
+                    <h4 class="mb-0" style="color: var(--gsrtc-navy);">
+                        <?php echo $selected_bt_name !== '' ? htmlspecialchars($selected_bt_name, ENT_QUOTES, 'UTF-8') . ' Routes' : 'Scheduled Routes'; ?>
+                    </h4>
+                    <?php if ($has_category_filter): ?>
+                        <span class="bus-type-pill">
+                            Category: <?php echo htmlspecialchars($selected_bt_name !== '' ? $selected_bt_name : ($requested_category !== '' ? $requested_category : 'Selected'), ENT_QUOTES, 'UTF-8'); ?>
+                        </span>
+                        <a href="<?php echo htmlspecialchars($timetable_reset_url, ENT_QUOTES, 'UTF-8'); ?>" class="small font-weight-bold text-primary">
+                            Show All Categories
+                        </a>
+                    <?php endif; ?>
                 </div>
                 <div class="col-md-6">
                     <div class="gsrtc-input-wrap">
                         <i class="fa-solid fa-magnifying-glass gsrtc-input-icon"></i>
                         <input type="text" id="timetableSearch" class="gsrtc-control gsrtc-control-icon"
-                               placeholder="Filter by route, bus type, or depo manager...">
+                               placeholder="<?php echo $selected_bt_name !== '' ? 'Search within ' . htmlspecialchars($selected_bt_name, ENT_QUOTES, 'UTF-8') . ' routes...' : 'Filter by route, bus type, or depo manager...'; ?>">
                     </div>
                 </div>
             </div>
